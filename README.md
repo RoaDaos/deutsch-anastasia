@@ -6,7 +6,7 @@ Aplicație pentru copii care învață germana pornind de la română, făcută 
 - **Învață** – cartonașe cu poze; vocea spune cuvântul în germană, apoi în română.
 - **Vorbește** – copilul vede poza, spune cuvântul la microfon, iar aplicația îl corectează cu voce („Nicht ganz. Das ist der Hase…”). Verifică și articolul (der/die/das).
 - **Arată-mi** – vocea spune „Zeig mir: der Hase”, copilul alege poza corectă.
-- Categorii: animale, culori, numere, familie, corp, mâncare, școală, haine, fructe și legume, animale sălbatice, forme, jucării, acasă, natura, vehicule, verbe, emoții, întrebări de test (165 de cuvinte + 8 întrebări).
+- Categorii: animale, culori, numere, familie, corp, mâncare, școală, haine, fructe și legume, animale sălbatice, forme, jucării, acasă, natura, vehicule, verbe, emoții, întrebări de test (196 de cuvinte + 8 întrebări).
 - Stele de recompensă, păstrate pe telefon.
 - Vocea: „Lumi” (ElevenLabs), o voce veselă de personaj pentru copii. Înregistrările sunt în folderul `audio`.
 
