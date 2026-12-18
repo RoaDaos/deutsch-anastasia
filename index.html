@@ -93,6 +93,7 @@ main{max-width:760px;margin:0 auto;padding:4px 16px 28px}
 <main id="stage"></main>
 <p class="note">Culori pentru articole: <b class="art-der">der</b> albastru, <b class="art-die">die</b> roșu, <b class="art-das">das</b> verde.</p>
 
+<script src="audio/keys.js"></script>
 <script>
 {
 const CATS=[
@@ -107,7 +108,7 @@ const CATS=[
  {id:'fragen',ro:'Întrebări',q:true,items:[
   {q:'Wie heißt du?',ro:'Cum te cheamă?',a:'Ich heiße Anastasia.',k:['heisse','heise','anastasia']},
   {q:'Wie alt bist du?',ro:'Câți ani ai?',a:'Ich bin sechs Jahre alt.',k:['sechs','6']},
-  {q:'Wie geht es dir?',ro:'Ce faci? Cum te simți?',a:'Mir geht es gut.',k:['gut','super']},
+  {q:'Wie geht es dir?',ro:'Ce faci?',a:'Mir geht es gut.',k:['gut','super']},
   {q:'Wo wohnst du?',ro:'Unde locuiești?',a:'Ich wohne in Österreich.',k:['wohne','osterreich']},
   {q:'Hast du Geschwister?',ro:'Ai frați sau surori?',a:'Ja, ich habe eine Schwester.',k:['ja','nein','schwester','bruder']},
   {q:'Was ist deine Lieblingsfarbe?',ro:'Care e culoarea ta preferată?',a:'Meine Lieblingsfarbe ist rosa.',k:['rot','blau','gelb','grun','orange','lila','rosa','braun','schwarz','weiss','lieblingsfarbe']},
@@ -138,14 +139,30 @@ function webSay(text,lang,rate){return new Promise(r=>{
   if(v)u.voice=v;
   u.onend=u.onerror=()=>r();speechSynthesis.speak(u);setTimeout(r,9000);
 })}
-async function say(text,lang='de',rate=.85){
-  const my=++seq;
+function say(text,lang='de',rate=.85){return sayRaw(text,lang,rate,++seq)}
+async function sayRaw(text,lang,rate,my){
   try{speechSynthesis.cancel()}catch(e){}
   if(tts){try{await tts.speak(text,{language:lang,rate});return}catch(e){if(my!==seq)return;const c=e&&e.code;if(c==='viewer_stopped')return;if(c==='not_granted')tts=null}}
   if(my!==seq)return;
   return webSay(text,lang,rate);
 }
-function stopAudio(){seq++;try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+function stopAudio(){seq++;try{clip&&clip.pause()}catch(e){}try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+
+/* ---------- vocea Lumi (înregistrări ElevenLabs) ---------- */
+const AUDIO=new Set(window.AUDIO_KEYS||[]);
+const slug=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+const kde=it=>'de_'+slug(it.de),kro=it=>'ro_'+slug(it.ro),kq=it=>'q_'+slug(it.q),ka=it=>'a_'+slug(it.a);
+const P=()=>{const t=pickR(PRAISE);return['p_'+slug(t),t]};
+let clip=null;
+function playClip(k,rate){return new Promise(r=>{try{clip=new Audio('audio/'+k+'.mp3');clip.playbackRate=rate||1;clip.onended=clip.onerror=()=>r();clip.play().catch(()=>r())}catch(e){r()}})}
+async function speak(parts,slow){
+  const my=++seq;try{speechSynthesis.cancel()}catch(e){}try{clip&&clip.pause()}catch(e){}
+  for(const [k,t,l] of parts){
+    if(my!==seq)return;
+    if(k&&AUDIO.has(k))await playClip(k,slow?.8:1);
+    else await sayRaw(t,l||'de',slow?.65:.85,my);
+  }
+}
 
 /* ---------- microfon ---------- */
 let dict=null,listening=false,heard='',evaluated=true,stopT;
@@ -216,20 +233,20 @@ function render(){
     '<div class="status" id="status">'+(dict?'Apasă pe microfon și spune cuvântul.':'')+'</div><div class="heard" id="heard"></div><div class="fb" id="fb"></div>'+
     '<div class="row"><button class="btn alt" id="ask">Ascultă întrebarea</button><button class="btn" id="next">Următorul →</button></div>'+
     '<div class="parent">Pentru părinte: a spus corect?<div class="row"><button class="btn go" id="pOk">✓ Corect</button><button class="btn no" id="pBad">✗ Greșit</button></div></div></div>';
-    if(interacted)say(it.q||'Was ist das?');
+    if(interacted)speak(it.q?[[kq(it),it.q]]:[['p_was_ist','Was ist das?']]);
   }else{
     const pool=cat().items,others=pool.filter(x=>x!==it).sort(()=>Math.random()-.5).slice(0,3);
     quiz={target:it,opts:[it,...others].sort(()=>Math.random()-.5),done:false};
     st.innerHTML='<div class="panel"><div class="q">Zeig mir: '+wordHTML(it)+'</div><p class="hint">Arată-mi: '+esc(it.ro)+'</p>'+
     '<div class="grid">'+quiz.opts.map((o,k)=>'<button data-opt="'+k+'"><div class="pic">'+pic(o)+'</div></button>').join('')+'</div>'+
     '<div class="fb" id="fb"></div><div class="row"><button class="btn alt" id="ask">Ascultă iar</button><button class="btn" id="next">Următorul →</button></div></div>';
-    if(interacted)say('Zeig mir: '+it.de);
+    if(interacted)speak([['p_zeig','Zeig mir'],[kde(it),it.de]]);
   }
   micUI();snap();
 }
-async function learnSay(rate=.85){const it=item();
-  if(it.q){await say(it.q,'de',rate);await say(it.a,'de',rate);await say(it.ro,'ro')}
-  else{await say(it.de,'de',rate);await say(it.ro,'ro')}}
+function learnSay(rate=.85){const it=item(),slow=rate<.8;
+  if(it.q)return speak([[kq(it),it.q],[ka(it),it.a],[kro(it),it.ro,'ro']],slow);
+  return speak([[kde(it),it.de],[kro(it),it.ro,'ro']],slow)}
 
 async function respond(r){
   const it=item(),fb=$('fb'),i0=S.i;if(!fb||busy)return;
@@ -237,18 +254,18 @@ async function respond(r){
   if(r==='ok'||r==='noart'){
     setStars(1);fb.className='fb ok pop';
     fb.textContent=(r==='noart'?'Bravo! Cu articol: ':'Bravo! ')+(it.q?it.a:it.de);
-    if(it.q)await say(pickR(PRAISE));
-    else if(r==='noart')await say('Richtig! Mit Artikel: '+it.de+'.');
-    else await say(pickR(PRAISE)+' '+it.de+'!');
+    if(it.q)await speak([P()]);
+    else if(r==='noart')await speak([['p_richtig','Richtig!'],['p_mit_artikel','Mit Artikel'],[kde(it),it.de]]);
+    else await speak([P(),[kde(it),it.de]]);
     busy=false;
     setTimeout(()=>{if(S.i===i0&&S.mode==='speak'){S.i++;render()}},900);
   }else if(r==='none'){
-    busy=false;setStatus('N-am auzit nimic. Mai încearcă!');await say('Ich habe nichts gehört. Noch einmal, bitte!');
+    busy=false;setStatus('N-am auzit nimic. Mai încearcă!');await speak([['p_nochmal','Noch einmal bitte!']]);
   }else{
     tries++;fb.className='fb bad';fb.textContent='Corect: '+(it.q?it.a:it.de);
-    if(it.q)await say('Du kannst sagen: '+it.a);
-    else await say('Nicht ganz. Das ist '+it.de+'. Sag mal: '+it.de+'.');
-    await say(tries<2?'Mai încearcă o dată!':'Nu-i nimic, hai la următorul!','ro');
+    if(it.q)await speak([['p_du_kannst','Du kannst sagen'],[ka(it),it.a]]);
+    else await speak([['p_nicht_ganz','Nicht ganz!'],['p_das_ist','Das ist'],[kde(it),it.de],['p_sag_mal','Sag mal'],[kde(it),it.de]]);
+    await speak([tries<2?['ro_p_incearca','Mai încearcă o dată!','ro']:['ro_p_urmatorul','Hai la următorul!','ro']]);
     busy=false;
     if(tries>=2)setTimeout(()=>{if(S.i===i0&&S.mode==='speak'){S.i++;render()}},700);
   }
@@ -257,9 +274,9 @@ async function respond(r){
 async function quizPick(k,btn){
   if(!quiz||quiz.done)return;const o=quiz.opts[k],fb=$('fb'),i0=S.i;
   if(o===quiz.target){quiz.done=true;btn.classList.add('right');setStars(1);fb.className='fb ok pop';fb.textContent='Bravo! '+o.de;
-    await say(pickR(PRAISE)+' Das ist '+o.de+'.');setTimeout(()=>{if(S.i===i0&&S.mode==='quiz'){S.i++;render()}},700)}
+    await speak([P(),['p_das_ist','Das ist'],[kde(o),o.de]]);setTimeout(()=>{if(S.i===i0&&S.mode==='quiz'){S.i++;render()}},700)}
   else{btn.classList.add('wrong');fb.className='fb bad';fb.textContent='Asta e: '+o.de;
-    await say('Nein, das ist '+o.de+'. Zeig mir: '+quiz.target.de+'.')}
+    await speak([['p_nein','Nein!'],['p_das_ist','Das ist'],[kde(o),o.de],['p_zeig','Zeig mir'],[kde(quiz.target),quiz.target.de]])}
 }
 
 /* ---------- evenimente ---------- */
@@ -273,7 +290,7 @@ document.addEventListener('click',e=>{
     case 'slow':learnSay(.65);break;
     case 'next':stopAudio();if(listening)dict.stop().catch(()=>{});S.i++;render();break;
     case 'prev':stopAudio();S.i=(S.i-1+cat().items.length)%cat().items.length;render();break;
-    case 'ask':{const it=item();say(S.mode==='quiz'?'Zeig mir: '+it.de:(it.q||'Was ist das?'));break}
+    case 'ask':{const it=item();speak(S.mode==='quiz'?[['p_zeig','Zeig mir'],[kde(it),it.de]]:it.q?[[kq(it),it.q]]:[['p_was_ist','Was ist das?']]);break}
     case 'mic':micClick();break;
     case 'pOk':stopAudio();respond('ok');break;
     case 'pBad':stopAudio();respond('bad');break;

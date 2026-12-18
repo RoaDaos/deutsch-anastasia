@@ -8,6 +8,7 @@ Aplicație pentru copii care învață germana pornind de la română, făcută 
 - **Arată-mi** – vocea spune „Zeig mir: der Hase”, copilul alege poza corectă.
 - Categorii: animale, culori, numere, familie, corp, mâncare, școală, haine, întrebări de test.
 - Stele de recompensă, păstrate pe telefon.
+- Vocea: „Lumi” (ElevenLabs), o voce veselă de personaj pentru copii. Înregistrările sunt în folderul `audio`.
 
 ## Instalare pe telefon
 1. Deschide linkul aplicației în **Chrome** (Android) sau **Safari** (iPhone).
