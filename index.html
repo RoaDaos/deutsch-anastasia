@@ -97,7 +97,7 @@ main{max-width:760px;margin:0 auto;padding:4px 16px 28px}
 <script>
 {
 const CATS=[
- {id:'tiere',ro:'Animale',items:[['der Hase','iepuraș','🐰',['hasi','häschen','haserl']],['der Hund','câine','🐶',['hundi']],['die Katze','pisică','🐱',['katzi','mieze']],['die Kuh','vacă','🐮'],['das Pferd','cal','🐴'],['das Schwein','porc','🐷'],['die Maus','șoarece','🐭'],['der Vogel','pasăre','🐦'],['der Fisch','pește','🐟'],['der Bär','urs','🐻'],['die Ente','rață','🦆'],['der Löwe','leu','🦁']]},
+ {id:'tiere',ro:'Animale',items:[['der Hase','iepuraș','🐰',['hasi','häschen','haserl']],['der Hund','câine','🐶',['hundi']],['die Katze','pisică','🐱',['katzi','mieze']],['die Kuh','vacă','🐮'],['das Pferd','cal','🐴'],['das Schwein','porc','🐷'],['die Maus','șoarece','🐭'],['der Vogel','pasăre','🐦'],['der Fisch','pește','🐟'],['der Bär','urs','🐻'],['die Ente','rață','🦆'],['der Löwe','leu','🦁'],['das Huhn','găină','🐔',['hendl']],['das Schaf','oaie','🐑'],['der Frosch','broască','🐸'],['der Affe','maimuță','🐒'],['der Elefant','elefant','🐘'],['die Giraffe','girafă','🦒']]},
  {id:'farben',ro:'Culori',items:[['rot','roșu','#e53935'],['blau','albastru','#1e63d6'],['gelb','galben','#ffd400'],['grün','verde','#2e9e44'],['orange','portocaliu','#ff8a00'],['lila','mov','#8e44ad',['violett']],['rosa','roz','#ff8fc0'],['braun','maro','#7a4a24'],['schwarz','negru','#111111'],['weiß','alb','#ffffff']]},
  {id:'zahlen',ro:'Numere',items:[['eins','unu','1',['1','ein']],['zwei','doi','2',['2','zwo']],['drei','trei','3',['3']],['vier','patru','4',['4']],['fünf','cinci','5',['5']],['sechs','șase','6',['6']],['sieben','șapte','7',['7']],['acht','opt','8',['8']],['neun','nouă','9',['9']],['zehn','zece','10',['10']]]},
  {id:'familie',ro:'Familie',items:[['die Mama','mama','👩',['mami','mutter']],['der Papa','tata','👨',['papi','vater']],['das Baby','bebeluș','👶'],['die Oma','bunica','👵'],['der Opa','bunicul','👴'],['die Schwester','sora','👧'],['der Bruder','fratele','👦']]},
@@ -105,6 +105,12 @@ const CATS=[
  {id:'essen',ro:'Mâncare',items:[['der Apfel','măr','🍎'],['die Banane','banană','🍌'],['das Brot','pâine','🍞'],['die Milch','lapte','🥛'],['das Wasser','apă','💧'],['der Käse','brânză','🧀'],['das Ei','ou','🥚'],['die Karotte','morcov','🥕'],['die Erdbeere','căpșună','🍓'],['die Suppe','supă','🍲']]},
  {id:'schule',ro:'Școala',items:[['das Buch','carte','📖'],['der Stift','creion','✏️',['bleistift']],['die Schere','foarfecă','✂️'],['die Schultasche','ghiozdan','🎒',['tasche','rucksack']],['der Ball','minge','⚽'],['die Uhr','ceas','🕐'],['der Stuhl','scaun','🪑'],['die Lehrerin','învățătoare','👩‍🏫']]},
  {id:'kleidung',ro:'Haine',items:[['die Jacke','geacă','🧥'],['die Hose','pantaloni','👖'],['das T-Shirt','tricou','👕',['tshirt','leiberl']],['die Schuhe','pantofi','👟',['schuh']],['die Socken','șosete','🧦',['socke']],['das Kleid','rochie','👗'],['der Schal','fular','🧣'],['die Handschuhe','mănuși','🧤',['handschuh']]]},
+ {id:'spielzeug',ro:'Jucării',items:[['der Teddybär','ursuleț de pluș','🧸',['teddy']],['die Puppe','păpușă','🪆'],['das Puzzle','puzzle','🧩'],['der Drache','zmeu','🪁',['drachen']],['die Bausteine','cuburi','🧱',['baustein','lego']],['das Fahrrad','bicicletă','🚲',['rad']],['der Roller','trotinetă','🛴'],['der Luftballon','balon','🎈',['ballon']],['die Trommel','tobă','🥁']]},
+ {id:'zuhause',ro:'Acasă',items:[['das Haus','casă','🏠'],['das Bett','pat','🛏️'],['die Tür','ușă','🚪'],['das Fenster','fereastră','🪟'],['die Lampe','lampă','💡'],['das Sofa','canapea','🛋️',['couch']],['die Toilette','toaletă','🚽',['klo','wc']],['die Badewanne','cadă','🛁'],['der Schlüssel','cheie','🔑']]},
+ {id:'natur',ro:'Natura',items:[['die Sonne','soare','☀️'],['der Regen','ploaie','🌧️'],['der Schnee','zăpadă','❄️'],['der Mond','lună','🌙'],['der Stern','stea','⭐'],['der Baum','copac','🌳'],['die Blume','floare','🌸'],['die Wolke','nor','☁️'],['der Regenbogen','curcubeu','🌈']]},
+ {id:'fahrzeuge',ro:'Vehicule',items:[['das Auto','mașină','🚗'],['der Bus','autobuz','🚌'],['der Zug','tren','🚆'],['das Flugzeug','avion','✈️'],['das Schiff','vapor','🚢'],['der Traktor','tractor','🚜'],['das Motorrad','motocicletă','🏍️'],['das Feuerwehrauto','mașină de pompieri','🚒',['feuerwehr']],['der Hubschrauber','elicopter','🚁']]},
+ {id:'verben',ro:'Ce face?',prompt:['p_was_macht','Was macht das Kind?'],items:[['laufen','a alerga','🏃',['lauft','rennen']],['schlafen','a dormi','😴',['schlaft']],['trinken','a bea','🥤',['trinkt']],['essen','a mânca','🍝',['isst']],['lesen','a citi','📚',['liest']],['malen','a desena','🎨',['malt','zeichnen']],['singen','a cânta','🎤',['singt']],['tanzen','a dansa','💃',['tanzt']],['schwimmen','a înota','🏊',['schwimmt']]]},
+ {id:'gefuehle',ro:'Emoții',prompt:['p_wie_fuehlt','Wie fühlt sich das Kind?'],items:[['glücklich','fericit','😊',['froh','frohlich']],['traurig','trist','😢'],['müde','obosit','🥱'],['wütend','furios','😠',['bose','sauer']],['ängstlich','speriat','😨',['angst']]]},
  {id:'fragen',ro:'Întrebări',q:true,items:[
   {q:'Wie heißt du?',ro:'Cum te cheamă?',a:'Ich heiße Anastasia.',k:['heisse','heise','anastasia']},
   {q:'Wie alt bist du?',ro:'Câți ani ai?',a:'Ich bin sechs Jahre alt.',k:['sechs','6']},
@@ -228,12 +234,12 @@ function render(){
     '<p class="hint">Atinge cartonașul ca să auzi cuvântul.</p><div class="row"><button class="btn alt" id="prev">← Înapoi</button><button class="btn alt" id="slow">Mai încet</button><button class="btn" id="next">Următorul →</button></div></div>';
     if(interacted)learnSay();
   }else if(S.mode==='speak'){
-    st.innerHTML='<div class="panel"><div class="pic">'+pic(it)+'</div>'+(it.q?'<div class="q">'+esc(it.q)+'</div>':'<div class="hint">Ce este? Spune în germană!</div>')+
+    st.innerHTML='<div class="panel"><div class="pic">'+pic(it)+'</div>'+(it.q?'<div class="q">'+esc(it.q)+'</div>':'<div class="hint">'+(cat().prompt?esc(cat().prompt[1])+' Spune în germană!':'Ce este? Spune în germană!')+'</div>')+
     (dict?'<button class="mic" id="mic" aria-label="Vorbește">'+MIC+'</button>':'<p class="hint">Microfonul nu e disponibil aici (deschide aplicația în Chrome sau Safari și permite microfonul). Până atunci, părintele ascultă și apasă mai jos.</p>')+
     '<div class="status" id="status">'+(dict?'Apasă pe microfon și spune cuvântul.':'')+'</div><div class="heard" id="heard"></div><div class="fb" id="fb"></div>'+
     '<div class="row"><button class="btn alt" id="ask">Ascultă întrebarea</button><button class="btn" id="next">Următorul →</button></div>'+
     '<div class="parent">Pentru părinte: a spus corect?<div class="row"><button class="btn go" id="pOk">✓ Corect</button><button class="btn no" id="pBad">✗ Greșit</button></div></div></div>';
-    if(interacted)speak(it.q?[[kq(it),it.q]]:[['p_was_ist','Was ist das?']]);
+    if(interacted)speak(it.q?[[kq(it),it.q]]:[cat().prompt||['p_was_ist','Was ist das?']]);
   }else{
     const pool=cat().items,others=pool.filter(x=>x!==it).sort(()=>Math.random()-.5).slice(0,3);
     quiz={target:it,opts:[it,...others].sort(()=>Math.random()-.5),done:false};
@@ -290,7 +296,7 @@ document.addEventListener('click',e=>{
     case 'slow':learnSay(.65);break;
     case 'next':stopAudio();if(listening)dict.stop().catch(()=>{});S.i++;render();break;
     case 'prev':stopAudio();S.i=(S.i-1+cat().items.length)%cat().items.length;render();break;
-    case 'ask':{const it=item();speak(S.mode==='quiz'?[['p_zeig','Zeig mir'],[kde(it),it.de]]:it.q?[[kq(it),it.q]]:[['p_was_ist','Was ist das?']]);break}
+    case 'ask':{const it=item();speak(S.mode==='quiz'?[['p_zeig','Zeig mir'],[kde(it),it.de]]:it.q?[[kq(it),it.q]]:[cat().prompt||['p_was_ist','Was ist das?']]);break}
     case 'mic':micClick();break;
     case 'pOk':stopAudio();respond('ok');break;
     case 'pBad':stopAudio();respond('bad');break;
